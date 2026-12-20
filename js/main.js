@@ -192,60 +192,60 @@
     });
   }
 
+  /* ---------- Entrata "a onda": i figli .onda entrano in sequenza quando il box appare ---------- */
+  function onda(box) {
+    if (RIDOTTO || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { box.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.08 }).observe(box);
+  }
+  const due = (n) => String(n).padStart(2, '0');
+
   /* =====================================================================
-     MANIFESTO
+     MANIFESTO: sfondo fermo, le frasi si danno il cambio nello stesso punto
      ===================================================================== */
-  const manifesto = $('[data-manifesto]');
+  const manifesto = $('[data-manifesto]'), manSez = $('#manifesto');
+  let manFrasi = [], manIdx = -1;
   if (manifesto) {
     const righe = C.testi.manifesto;
     manifesto.innerHTML = righe.map((r, i) => {
       let t = esc(r);
       if (i === righe.length - 1) t = t.replace('una persona sola', '<em>una persona sola</em>');
-      return `<div class="frase"><p><span class="frase__n">${String(i + 1).padStart(2, '0')} / ${String(righe.length).padStart(2, '0')}</span>${t}</p></div>`;
+      return `<p class="frase"><span class="frase__n">${due(i + 1)} / ${due(righe.length)}</span>${t}</p>`;
     }).join('');
+    manFrasi = $$('.frase', manifesto);
+    const punti = $('[data-manifesto-punti]'); if (punti) punti.innerHTML = righe.map(() => '<i></i>').join('');
+  }
+  function aggiornaManifesto() {
+    if (!manFrasi.length || RIDOTTO) return;
+    const r = manSez.getBoundingClientRect(), corsa = r.height - innerHeight;
+    if (r.bottom < -50 || r.top > innerHeight + 50) return;
+    const p = corsa > 0 ? Math.min(0.999, Math.max(0, -r.top / corsa)) : 0;
+    manSez.style.setProperty('--mp', p.toFixed(3));
+    const i = Math.floor(p * manFrasi.length);
+    if (i === manIdx) return; manIdx = i;
+    manFrasi.forEach((f, k) => { f.classList.toggle('is-on', k === i); f.classList.toggle('is-via', k < i); });
+    $$('[data-manifesto-punti] i').forEach((d, k) => d.classList.toggle('is-on', k <= i));
   }
 
   /* =====================================================================
-     STILI: sfondo fermo che cambia, testi che scorrono sopra
+     STILI: tutti gli 11 in una griglia; un clic apre la galleria filtrata
      ===================================================================== */
-  const scenaStili = $('[data-stili]');
-  if (scenaStili) {
-    const fondi = $('[data-stili-fondi]'), lista = $('[data-stili-lista]');
-    const tot = C.stili.length, due = (n) => String(n).padStart(2, '0');
-
-    lista.innerHTML = C.stili.map((s, i) => {
-      const chi = s.tatuatori.map(tatuatore).filter(Boolean);
-      return `<li class="stile" id="stile-${s.id}" data-i="${i}">
-        <p class="stile__n"><b>${due(i + 1)}</b> / ${due(tot)}</p>
-        <h3 class="stile__nome"><span class="vuoto">${esc(s.nome)}</span><span class="pieno" aria-hidden="true">${esc(s.nome)}</span></h3>
-        <p class="stile__chi"><span>${esc(s.perChi[0])}</span><span>${esc(s.perChi[1])}</span></p>
-        <p class="stile__mano">Lo fa ${chi.map((t) => `<a href="#tatuatore-${t.id}">${esc(t.nome)} →</a>`).join(' ')}</p>
-      </li>`;
-    }).join('');
-    $('[data-stili-tot]').textContent = due(tot);
-    const imgs = new Array(tot), voci = $$('.stile', lista);
-    // le foto di sfondo nascono solo quando servono (quella attiva e le vicine)
-    const carica = (i) => {
-      const st = C.stili[i]; if (!st || imgs[i]) return;
-      const im = D.createElement('img'); const d = dim(st.foto);
-      Object.assign(im, { width: d.w, height: d.h, alt: '', decoding: 'async', sizes: '100vw', srcset: SRC(st.foto), src: `assets/img/${st.foto}-1280.webp` });
-      im.style.objectPosition = st.pos || '50% 50%';
-      if (i === attivo) im.classList.add('is-on');
-      fondi.appendChild(im); imgs[i] = im;
-    };
-    let attivo = -1;
-    const attiva = (i) => {
-      if (i === attivo) return; attivo = i;
-      [i - 1, i, i + 1, i + 2].forEach(carica);
-      imgs.forEach((im, k) => im && im.classList.toggle('is-on', k === i));
-      voci.forEach((v, k) => v.classList.toggle('is-on', k === i));
-      $('[data-stili-n]').textContent = due(i + 1);
-      $('[data-stili-barra]').style.setProperty('--p', ((i + 1) / tot).toFixed(3));
-    };
-    const io45 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) attiva(+e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' });
-    voci.forEach((v) => io45.observe(v));
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { carica(0); carica(1); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(scenaStili);
-    if (RIDOTTO) { voci.forEach((v) => v.classList.add('is-on')); }
+  const griStili = $('[data-stili]');
+  if (griStili) {
+    griStili.innerHTML = C.stili.map((s, i) => {
+      const chi = s.tatuatori.map(tatuatore).filter(Boolean).map((t) => t.nome);
+      const mano = `${chi.length > 1 ? 'Lo fanno' : 'Lo fa'} ${chi.join(' · ')}`;
+      return `<li><button class="tessera onda" type="button" data-stile="${s.id}" style="--o:${i * 45}ms" aria-label="${esc(s.nome)}: vedi i lavori. ${esc(s.perChi[0])} ${esc(mano)}.">
+        ${foto(s.foto, { sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw', alt: '', pos: s.pos })}
+        <span class="tessera__n" aria-hidden="true">${due(i + 1)}</span>
+        <span class="tessera__vai" aria-hidden="true">Vedi i lavori →</span>
+        <span class="tessera__per" aria-hidden="true">${esc(s.perChi[0])}</span>
+        <span class="tessera__corpo" aria-hidden="true"><span class="tessera__nome">${esc(s.nome)}</span><span class="tessera__chi">${esc(mano)}</span></span>
+      </button></li>`;
+    }).join('') + `<li><a class="tessera tessera--invito onda" href="#prenota" style="--o:${C.stili.length * 45}ms">
+        <span class="tessera__n" aria-hidden="true">?</span>
+        <span class="tessera__corpo"><span class="tessera__nome">Non sai quale?</span><span class="tessera__chi">Ne parliamo in consulenza, gratis →</span></span></a></li>`;
+    griStili.addEventListener('click', (e) => { const b = e.target.closest('[data-stile]'); if (b) filtraLavori({ stile: b.dataset.stile }); });
+    onda(griStili);
   }
 
   /* ---------- Immagini con data-src (sfondi delle scene) ---------- */
@@ -255,55 +255,62 @@
     $$('img[data-src]', e.target).forEach((im) => { if (!im.src) { im.sizes = im.dataset.sizes || '100vw'; im.srcset = SRC(im.dataset.src); im.src = `assets/img/${im.dataset.src}-1280.webp`; } });
     o.unobserve(e.target);
   }), { rootMargin: '120% 0px' });
-  function osservaImg() { $$('img[data-src]').forEach((im) => { if (!im.closest('[data-stili-fondi]') && !im.src) ioBox.observe(im.parentElement); }); }
+  function osservaImg() { $$('img[data-src]').forEach((im) => { if (!im.src) ioBox.observe(im.parentElement); }); }
 
   /* =====================================================================
-     LAVORI: sequenza scenica + galleria con filtri + lightbox
+     LAVORI: mosaico fitto a righe (come la galleria di Villa Anna) + filtri
      ===================================================================== */
   const dida = (l) => { const s = stile(l.stile), t = tatuatore(l.tatuatore); return `${s ? s.nome : ''} · ${t ? t.nome : ''} · ${l.sedute} ${l.sedute === 1 ? 'seduta' : 'sedute'}`; };
-  const seq = $('[data-sequenza]');
-  if (seq) {
-    const scelti = C.lavori.filter((l) => l.scena).slice(0, 6);
-    seq.innerHTML = scelti.map((l, i) => {
-      const s = stile(l.stile), t = tatuatore(l.tatuatore), r = RAPPORTO[l.foto] || 1;
-      return `<figure class="pezzo${i % 2 ? ' pezzo--dx' : ''}">
-        <div class="pezzo__foto" style="aspect-ratio:${r >= 1 ? '3 / 2' : '4 / 5'}">${foto(l.foto, { sizes: '(min-width: 760px) 55vw, 82vw', alt: l.alt })}</div>
-        <figcaption class="pezzo__dida"><span class="pezzo__n">N. ${String(i + 1).padStart(2, '0')}</span><span class="pezzo__stile">${esc(s ? s.nome : '')}</span><span class="pezzo__meta">${esc(t ? t.nome : '')} · ${l.sedute} ${l.sedute === 1 ? 'seduta' : 'sedute'} · ${esc(l.zona)}</span></figcaption>
-      </figure>`;
-    }).join('');
-  }
-
-  const griglia = $('[data-griglia]');
+  const breve = (l) => `${stile(l.stile)?.nome || ''} · ${tatuatore(l.tatuatore)?.nome || ''}`;
+  const mosaico = $('[data-griglia]');
   const LB = { lista: [], i: 0 };
-  if (griglia) {
+  let filtraLavori = () => {}, rifaiMosaico = () => {};
+  if (mosaico) {
     const filtro = { stile: 'tutti', tatuatore: 'tutti' };
-    let limite = 8;
+    let tutti = false, schemaUsato = '';
     const chipsStile = $('[data-filtro="stile"]'), chipsTat = $('[data-filtro="tatuatore"]');
     const usati = C.stili.filter((s) => C.lavori.some((l) => l.stile === s.id));
     chipsStile.innerHTML = `<button class="chip" type="button" data-v="tutti" aria-pressed="true">Tutti</button>` + usati.map((s) => `<button class="chip" type="button" data-v="${s.id}" aria-pressed="false">${esc(s.nome)}</button>`).join('');
     chipsTat.innerHTML = `<button class="chip" type="button" data-v="tutti" aria-pressed="true">Tutti</button>` + C.tatuatori.map((t) => `<button class="chip" type="button" data-v="${t.id}" aria-pressed="false">${esc(t.nome)}</button>`).join('');
     const vedi = $('[data-vedi-tutto]'), conta = $('[data-conta]');
     const filtrati = () => C.lavori.filter((l) => (filtro.stile === 'tutti' || l.stile === filtro.stile) && (filtro.tatuatore === 'tutti' || l.tatuatore === filtro.tatuatore));
+    // foto per riga: computer 7/6, tablet 5/4; sul telefono due colonne (CSS)
+    const schema = () => (innerWidth >= 1200 ? [7, 6] : innerWidth >= 768 ? [5, 4] : [4]);
+    const limite = () => (innerWidth < 768 && !tutti ? 8 : 999);
     function disegna(nuovi) {
-      const lista = filtrati();
-      LB.lista = lista;
-      const mostra = lista.slice(0, limite);
-      griglia.innerHTML = mostra.map((l, i) => `<li${nuovi ? ' class="is-nuovo" style="animation-delay:' + Math.min(i, 10) * 40 + 'ms"' : ''}><button type="button" data-apri="${i}" aria-label="Apri: ${esc(dida(l))}"><figure style="margin:0">${foto(l.foto, { sizes: '(min-width: 1100px) 24vw, (min-width: 640px) 31vw, 47vw', alt: l.alt })}<figcaption>${esc(dida(l))}</figcaption></figure></button></li>`).join('') || '<li style="column-span:all;text-align:center;color:var(--osso-2);padding:30px 0">Nessun lavoro con questi filtri: prova a toglierne uno.</li>';
+      const lista = filtrati(); LB.lista = lista;
+      const mostra = lista.slice(0, limite()), sch = schema();
+      schemaUsato = sch.join() + '|' + limite();
+      const righe = []; for (let k = 0, r = 0; k < mostra.length; r++) { const n = sch[r % sch.length]; righe.push(mostra.slice(k, k + n)); k += n; }
+      const media = mostra.reduce((a, l) => a + (RAPPORTO[l.foto] || 1), 0) / (mostra.length || 1);
+      let idx = 0;
+      mosaico.innerHTML = righe.map((riga, r) => {
+        const n = sch[r % sch.length], manca = n - riga.length; // ultima riga corta: uno spazio vuoto tiene le foto della stessa altezza
+        return `<div class="mosaico__riga">${riga.map((l) => { const i = idx++; return `<button class="foto onda" type="button" data-apri="${i}" style="--r:${(RAPPORTO[l.foto] || 1).toFixed(3)};--o:${Math.min(i, 18) * 40}ms" aria-label="Apri: ${esc(dida(l))}">${foto(l.foto, { sizes: '(min-width: 1200px) 16vw, (min-width: 768px) 22vw, 50vw', alt: l.alt })}<span class="foto__dida" aria-hidden="true">${esc(breve(l))}</span></button>`; }).join('')}${manca > 0 && righe.length > 1 ? `<span class="mosaico__spazio" style="flex:${(manca * media).toFixed(2)} 1 0%"></span>` : ''}</div>`;
+      }).join('') || '<p class="mosaico__vuoto">Nessun lavoro con questi filtri: prova a toglierne uno.</p>';
       conta.textContent = `${lista.length} ${lista.length === 1 ? 'lavoro' : 'lavori'}`;
-      vedi.hidden = lista.length <= limite;
+      vedi.hidden = lista.length <= mostra.length;
       vedi.textContent = `Vedi tutti i lavori (${lista.length})`;
+      if (nuovi && !RIDOTTO) { mosaico.classList.remove('is-in'); requestAnimationFrame(() => requestAnimationFrame(() => mosaico.classList.add('is-in'))); }
       ricalcolaFiloPresto();
     }
+    const premi = (gruppo, v) => $$('.chip', $(`[data-filtro="${gruppo}"]`)).forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.v === v)));
     $('[data-filtri]').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
       const gruppo = b.parentElement.dataset.filtro;
-      filtro[gruppo] = b.dataset.v;
-      $$('.chip', b.parentElement).forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+      filtro[gruppo] = b.dataset.v; premi(gruppo, b.dataset.v);
       disegna(true);
     });
-    vedi.addEventListener('click', () => { limite = 999; disegna(true); });
-    griglia.addEventListener('click', (e) => { const b = e.target.closest('[data-apri]'); if (b) apriLB(LB.lista, +b.dataset.apri); });
+    vedi.addEventListener('click', () => { tutti = true; disegna(true); });
+    mosaico.addEventListener('click', (e) => { const b = e.target.closest('[data-apri]'); if (b) apriLB(LB.lista, +b.dataset.apri); });
+    filtraLavori = ({ stile: st = 'tutti', tatuatore: ta = 'tutti' }) => {
+      filtro.stile = st; filtro.tatuatore = ta; premi('stile', st); premi('tatuatore', ta);
+      disegna(true);
+      $('#lavori').scrollIntoView({ behavior: RIDOTTO ? 'auto' : 'smooth' });
+    };
+    rifaiMosaico = () => { if (schema().join() + '|' + limite() !== schemaUsato) disegna(false); };
     disegna(false);
+    onda(mosaico);
   }
 
   /* ---------- Lightbox ---------- */
@@ -344,33 +351,29 @@
   }
 
   /* =====================================================================
-     TATUATORI: un pannello a tutta pagina per ognuno
+     TATUATORI: quattro schede in una schermata
      ===================================================================== */
-  const pannelli = $('[data-pannelli]');
-  if (pannelli) {
-    pannelli.innerHTML = C.tatuatori.map((t, i) => {
-      const lettere = [...t.nome].map((c, k) => `<span class="ch-m"><span class="ch" style="--i:${k}">${esc(c)}</span></span>`).join('');
-      const giorni = [1, 2, 3, 4, 5, 6, 0].map((g) => `<span class="${(t.giorni[g] || []).length ? 'is-on' : ''}" title="${GIORNI[g]}">${GIORNI_BREVI[g].slice(0, 1)}</span>`).join('');
-      const nomiGiorni = [1, 2, 3, 4, 5, 6, 0].filter((g) => (t.giorni[g] || []).length).map((g) => GIORNI_BREVI[g].toLowerCase()).join(' · ');
-      const lav = t.lavori.map((n) => C.lavori.find((l) => l.foto === n)).filter(Boolean);
-      return `<article class="pannello${i % 2 ? ' pannello--dx' : ''}" id="tatuatore-${t.id}" aria-labelledby="nome-${t.id}">
-        <div class="pannello__ritratto"><img data-src="${t.foto}" data-sizes="(min-width: 960px) 50vw, 100vw" width="${dim(t.foto).w}" height="${dim(t.foto).h}" alt="Ritratto in bianco e nero di ${esc(t.nome)} (foto di esempio)" decoding="async" style="object-position:${t.fotoPos || '50% 30%'}">
-          <h3 class="pannello__nome" id="nome-${t.id}" aria-label="${esc(t.nome)}">${lettere}</h3></div>
-        <div class="pannello__testo">
-          <p class="pannello__n">N. ${String(i + 1).padStart(2, '0')} — ${esc(t.nome)}</p>
-          <p class="pannello__spec">${esc(t.specialita)}</p>
-          <p class="pannello__bio">${esc(t.bio)}</p>
-          <div class="pannello__stili">${t.stili.map((s) => `<span>${esc(stile(s)?.nome || s)}</span>`).join('')}</div>
-          <div class="pannello__lavori">${lav.map((l) => `<button type="button" data-lav="${l.foto}" aria-label="Apri il lavoro: ${esc(dida(l))}">${foto(l.foto, { sizes: '(min-width: 960px) 12vw, 30vw', alt: l.alt })}</button>`).join('')}</div>
-          <div><p class="giorni__nota">In studio: ${nomiGiorni}</p><div class="giorni" aria-hidden="true">${giorni}</div></div>
-          <div><a class="btn btn--rosso" href="#prenota" data-scegli="${t.id}" data-magnetico>Vedi i giorni liberi di ${esc(t.nome)} →</a></div>
+  const squadra = $('[data-squadra]');
+  const lavoriDi = (t) => { const suoi = C.lavori.filter((l) => l.tatuatore === t.id); const primi = t.lavori.map((n) => suoi.find((l) => l.foto === n)).filter(Boolean); return [...primi, ...suoi.filter((l) => !primi.includes(l))]; };
+  if (squadra) {
+    squadra.innerHTML = C.tatuatori.map((t, i) => {
+      const ordine = [1, 2, 3, 4, 5, 6, 0];
+      const giorni = ordine.map((g) => `<span class="${(t.giorni[g] || []).length ? 'is-on' : ''}">${GIORNI_BREVI[g].slice(0, 1)}</span>`).join('');
+      const nomiGiorni = ordine.filter((g) => (t.giorni[g] || []).length).map((g) => GIORNI[g]).join(', ');
+      const lav = lavoriDi(t).slice(0, 4);
+      return `<article class="tat onda" id="tatuatore-${t.id}" aria-labelledby="nome-${t.id}" style="--o:${i * 90}ms">
+        <div class="tat__foto">${foto(t.foto, { sizes: '(min-width: 1100px) 25vw, (min-width: 700px) 20vw, 82vw', alt: `Ritratto in bianco e nero di ${t.nome} (foto di esempio)`, pos: t.fotoPos })}
+          <span class="tat__n" aria-hidden="true">N. ${due(i + 1)}</span><h3 class="tat__nome" id="nome-${t.id}">${esc(t.nome)}</h3></div>
+        <div class="tat__corpo">
+          <div class="tat__stili">${t.stili.map((s) => `<span>${esc(stile(s)?.nome || s)}</span>`).join('')}</div>
+          <div><p class="giorni__nota">In studio<span class="sr">: ${nomiGiorni}</span></p><div class="giorni" aria-hidden="true">${giorni}</div></div>
+          <div class="tat__mini">${lav.map((l, k) => `<button type="button" data-tat-lav="${t.id}" data-k="${k}" aria-label="Apri il lavoro di ${esc(t.nome)}: ${esc(dida(l))}">${foto(l.foto, { sizes: '96px', alt: '' })}</button>`).join('')}</div>
+          <a class="btn btn--rosso btn--piccolo tat__btn" href="#prenota" data-scegli="${t.id}">Vedi quando è disponibile →</a>
         </div>
       </article>`;
     }).join('');
-    pannelli.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-lav]');
-      if (b) { const art = b.closest('.pannello'); const t = tatuatore(art.id.replace('tatuatore-', '')); const lista = t.lavori.map((n) => C.lavori.find((l) => l.foto === n)).filter(Boolean); apriLB(lista, lista.findIndex((l) => l.foto === b.dataset.lav)); }
-    });
+    squadra.addEventListener('click', (e) => { const b = e.target.closest('[data-tat-lav]'); if (b) apriLB(lavoriDi(tatuatore(b.dataset.tatLav)), +b.dataset.k); });
+    onda(squadra);
   }
   D.addEventListener('click', (e) => {
     const a = e.target.closest('[data-scegli]'); if (!a) return;
@@ -385,7 +388,7 @@
     const FOTO_PASSI = [['flash-2', 'Riferimenti e schizzi'], ['studio-2', 'La consulenza in studio'], ['flash', 'Il disegno su misura'], ['macchina', 'Il giorno della seduta']];
     const NUM = ['I', 'II', 'III', 'IV'];
     passi.innerHTML = C.testi.processo.map((p, i) => `<li class="passo">
-      <span class="passo__segno" data-filo="salta" aria-hidden="true">${NUM[i] || i + 1}</span>
+      <span class="passo__segno" aria-hidden="true">${NUM[i] || i + 1}</span>
       <div class="passo__testo"><p class="passo__etichetta">Passo ${String(i + 1).padStart(2, '0')}</p><h3>${esc(p.titolo)}</h3><p>${esc(p.testo)}</p></div>
       ${FOTO_PASSI[i] ? `<figure class="passo__foto" style="--r:${['-2.5deg', '2deg', '-1.5deg', '2.5deg'][i]}">${foto(FOTO_PASSI[i][0], { sizes: '360px', alt: FOTO_PASSI[i][1] })}<figcaption>${esc(FOTO_PASSI[i][1])}${C.demo ? ' · esempio' : ''}</figcaption></figure>` : ''}
     </li>`).join('');
@@ -484,13 +487,11 @@
      RIVELAZIONI (IntersectionObserver; con movimento ridotto tutto visibile)
      ===================================================================== */
   osservaImg();
-  const daRivelare = $$('.frase, .pezzo, .pannello, .passo, .pt-riv');
+  const daRivelare = $$('.passo, .pt-riv');
   if (RIDOTTO || !('IntersectionObserver' in window)) daRivelare.forEach((el) => el.classList.add('is-on'));
   else {
     const ioRiv = new IntersectionObserver((es) => es.forEach((e) => {
-      const el = e.target;
-      if (el.classList.contains('frase')) el.classList.toggle('is-on', e.isIntersecting);
-      else if (e.isIntersecting) { el.classList.add('is-on'); ioRiv.unobserve(el); }
+      if (e.isIntersecting) { e.target.classList.add('is-on'); ioRiv.unobserve(e.target); }
     }), { rootMargin: '-12% 0px -12% 0px', threshold: 0.12 });
     daRivelare.forEach((el) => ioRiv.observe(el));
   }
@@ -581,6 +582,7 @@
         heroCorpo.style.opacity = (1 - p * 1.4).toFixed(3);
       }
     }
+    aggiornaManifesto();
     aggiornaFilo();
   }
   addEventListener('scroll', () => { if (!inCoda) { inCoda = true; requestAnimationFrame(() => aggiornaScroll(false)); } }, { passive: true });
@@ -589,6 +591,7 @@
     if (innerWidth === larghezza) return; // la tastiera del telefono cambia solo l'altezza: niente ricalcoli
     larghezza = innerWidth;
     $$('[data-gigante], [data-gigante-piede]').forEach(adatta);
+    rifaiMosaico();
     ricalcolaFiloPresto();
   });
   addEventListener('load', ricalcolaFiloPresto);

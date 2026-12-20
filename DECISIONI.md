@@ -79,3 +79,21 @@ Rileggere insieme a PROGRESSO.md dopo ogni pausa.
   la richiesta parte sempre su WhatsApp e la conferma la dà il tatuatore.
 - Testi neutri ("Vedi i giorni liberi di Livia", "trovate insieme il giorno giusto") per non
   dare per scontato il genere di nessuno.
+
+## Versione corta (20/12/2026, richiesta: "più corto e funzionale")
+- Manifesto: una sola scena ferma alta 2 schermate (1 di scorrimento); le 4 frasi si danno il
+  cambio nello stesso punto in base allo scorrimento, con 4 trattini che segnano il punto.
+  Con movimento ridotto le frasi sono tutte visibili, una sotto l'altra.
+- Stili: griglia di 11 riquadri + un dodicesimo rosso "Non sai quale?" che porta alla consulenza
+  (così la griglia 4×3 / 3×4 / 2×6 è piena). Al passaggio del mouse: "per chi è" e chi lo fa.
+  Il clic apre la galleria già filtrata per quello stile.
+- Lavori: mosaico a righe come la galleria di Villa Anna (ogni foto cresce in base alla sua forma,
+  righe di 7/6 foto su computer, 5/4 su tablet, 2 colonne su telefono con "Vedi tutti").
+  L'ultima riga corta ha uno spazio vuoto, così le foto non diventano giganti.
+- Tatuatori: 4 schede in una schermata (4 colonne su computer, 2×2 con foto a sinistra su tablet,
+  schede che scorrono di lato su telefono: una scheda intera alla volta è più comoda di un 2×2
+  minuscolo). Pulsante "Vedi quando è disponibile": parola neutra, va bene per tutti i nomi.
+- Stili e tatuatori occupano esattamente lo schermo meno l'header (e meno la barra sotto 960px).
+- "Come funziona": 4 colonne con polaroid; su telefono righe compatte. I cerchi dei passi non sono
+  più tappe del filo (in fila orizzontale lo facevano passare sopra titolo e foto).
+- Spazio tra le sezioni ridotto (--sez 72–128px invece di 96–200px).

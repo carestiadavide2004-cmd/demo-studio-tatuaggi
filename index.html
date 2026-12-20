@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/video/hero-verticale-640.webp" imagesrcset="assets/video/hero-verticale-640.webp 640w, assets/video/hero-verticale-1080.webp 1080w" imagesizes="100vw" media="(orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/video/hero-orizzontale-1280.webp" imagesrcset="assets/video/hero-orizzontale-1280.webp 1280w, assets/video/hero-orizzontale-1920.webp 1920w" imagesizes="100vw" media="(orientation: landscape)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-pagina="home">
@@ -83,61 +83,56 @@
 
 <!-- ============ 2. MANIFESTO ============ -->
 <section class="manifesto" id="manifesto" aria-labelledby="manifesto-titolo">
-  <div class="scena__fondo" aria-hidden="true">
-    <img class="manifesto__foto" data-src="manifesto" data-sizes="100vw" width="2150" height="3220" alt="" loading="lazy" decoding="async">
-    <div class="manifesto__velo"></div>
+  <div class="manifesto__palco">
+    <img class="manifesto__foto" data-src="manifesto" data-sizes="100vw" width="2150" height="3220" alt="" decoding="async">
+    <div class="manifesto__velo" aria-hidden="true"></div>
+    <h2 class="etichetta manifesto__etichetta" id="manifesto-titolo" data-filo><span>— 01 · Manifesto</span></h2>
+    <div class="manifesto__frasi" data-manifesto></div>
+    <div class="manifesto__punti" data-manifesto-punti aria-hidden="true"></div>
   </div>
-  <h2 class="etichetta manifesto__etichetta" id="manifesto-titolo" data-filo><span>— 01 · Manifesto</span></h2>
-  <div class="manifesto__frasi" data-manifesto></div>
 </section>
 
 <!-- ============ 3. STILI ============ -->
-<section class="stili" id="stili" aria-labelledby="stili-titolo">
-  <header class="sezione__testa">
+<section class="stili schermo" id="stili" aria-labelledby="stili-titolo">
+  <header class="sezione__testa sezione__testa--corta">
     <p class="etichetta" data-filo>— 02 · Stili</p>
     <h2 class="titolo" id="stili-titolo">Undici modi di lasciare un segno</h2>
-    <p class="sezione__intro">Ogni stile ha la sua mano. Scorri: per ognuno trovi per chi è e chi lo fa.</p>
+    <p class="sezione__intro">Scegli uno stile: ti mostriamo i lavori e chi lo fa.</p>
   </header>
-  <div class="scena" data-stili>
-    <div class="scena__fondo" data-stili-fondi aria-hidden="true"></div>
-    <ol class="stili__lista" data-stili-lista></ol>
-    <div class="stili__indice" aria-hidden="true"><span data-stili-n>01</span><i><b data-stili-barra></b></i><span data-stili-tot>11</span></div>
-  </div>
+  <ul class="stili__griglia" data-stili></ul>
 </section>
 
 <!-- ============ 4. LAVORI ============ -->
 <section class="lavori" id="lavori" aria-labelledby="lavori-titolo">
-  <header class="sezione__testa">
+  <header class="sezione__testa sezione__testa--corta">
     <p class="etichetta" data-filo>— 03 · Lavori</p>
     <h2 class="titolo" id="lavori-titolo">I nostri lavori</h2>
     <p class="sezione__intro">Pelle, non carta. <span class="demo-etichetta" data-demo>Foto di esempio</span></p>
   </header>
-  <div class="sequenza" data-sequenza></div>
   <div class="galleria" id="galleria">
-    <h3 class="galleria__titolo">Tutti i lavori</h3>
     <div class="filtri" data-filtri>
       <div class="filtri__gruppo" role="group" aria-label="Filtra per stile"><span class="filtri__nome">Stile</span><div class="filtri__chips" data-filtro="stile"></div></div>
       <div class="filtri__gruppo" role="group" aria-label="Filtra per tatuatore"><span class="filtri__nome">Tatuatore</span><div class="filtri__chips" data-filtro="tatuatore"></div></div>
     </div>
     <p class="galleria__conta" data-conta aria-live="polite"></p>
-    <ul class="griglia" data-griglia></ul>
+    <div class="mosaico" data-griglia></div>
     <div class="galleria__altro"><button class="btn btn--linea" type="button" data-vedi-tutto hidden>Vedi tutti i lavori</button></div>
   </div>
 </section>
 
 <!-- ============ 5. TATUATORI ============ -->
-<section class="tatuatori" id="tatuatori" aria-labelledby="tatuatori-titolo">
-  <header class="sezione__testa">
+<section class="tatuatori schermo" id="tatuatori" aria-labelledby="tatuatori-titolo">
+  <header class="sezione__testa sezione__testa--corta">
     <p class="etichetta" data-filo>— 04 · Tatuatori</p>
     <h2 class="titolo" id="tatuatori-titolo">Quattro mani, quattro segni</h2>
     <p class="sezione__intro">Scegli chi sente il tuo progetto come suo. <span class="demo-etichetta" data-demo>Ritratti di esempio</span></p>
   </header>
-  <div class="pannelli" data-pannelli></div>
+  <div class="squadra" data-squadra></div>
 </section>
 
 <!-- ============ 6. DALL'IDEA ALLA PELLE ============ -->
 <section class="processo carta" id="processo" aria-labelledby="processo-titolo">
-  <header class="sezione__testa">
+  <header class="sezione__testa sezione__testa--corta">
     <p class="etichetta" data-filo>— 05 · Come funziona</p>
     <h2 class="titolo" id="processo-titolo">Dall'idea alla pelle</h2>
     <p class="sezione__intro">Quattro passi, nessuna fretta.</p>
@@ -224,8 +219,8 @@
 <!-- Filo d'inchiostro e puntatore (si attivano da JS) -->
 <div class="filo" data-filo-svg aria-hidden="true"></div>
 
-<script src="config.js?v=4" defer></script>
-<script src="js/main.js?v=4" defer></script>
-<script src="js/prenota.js?v=4" defer></script>
+<script src="config.js?v=5" defer></script>
+<script src="js/main.js?v=5" defer></script>
+<script src="js/prenota.js?v=5" defer></script>
 </body>
 </html>
