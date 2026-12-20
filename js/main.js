@@ -268,7 +268,7 @@
   let filtraLavori = () => {}, rifaiMosaico = () => {};
   if (mosaico) {
     const filtro = { stile: 'tutti', tatuatore: 'tutti' };
-    let tutti = false, schemaUsato = '';
+    let tutti = false, schemaUsato = '', listaMosaico = []; // lista SOLO della galleria: le schede dei tatuatori usano la loro
     const chipsStile = $('[data-filtro="stile"]'), chipsTat = $('[data-filtro="tatuatore"]');
     const usati = C.stili.filter((s) => C.lavori.some((l) => l.stile === s.id));
     chipsStile.innerHTML = `<button class="chip" type="button" data-v="tutti" aria-pressed="true">Tutti</button>` + usati.map((s) => `<button class="chip" type="button" data-v="${s.id}" aria-pressed="false">${esc(s.nome)}</button>`).join('');
@@ -279,7 +279,7 @@
     const schema = () => (innerWidth >= 1200 ? [7, 6] : innerWidth >= 768 ? [5, 4] : [4]);
     const limite = () => (innerWidth < 768 && !tutti ? 8 : 999);
     function disegna(nuovi) {
-      const lista = filtrati(); LB.lista = lista;
+      const lista = filtrati(); listaMosaico = lista;
       const mostra = lista.slice(0, limite()), sch = schema();
       schemaUsato = sch.join() + '|' + limite();
       const righe = []; for (let k = 0, r = 0; k < mostra.length; r++) { const n = sch[r % sch.length]; righe.push(mostra.slice(k, k + n)); k += n; }
@@ -303,7 +303,7 @@
       disegna(true);
     });
     vedi.addEventListener('click', () => { tutti = true; disegna(true); });
-    mosaico.addEventListener('click', (e) => { const b = e.target.closest('[data-apri]'); if (b) apriLB(LB.lista, +b.dataset.apri); });
+    mosaico.addEventListener('click', (e) => { const b = e.target.closest('[data-apri]'); if (b) apriLB(listaMosaico, +b.dataset.apri); });
     filtraLavori = ({ stile: st = 'tutti', tatuatore: ta = 'tutti' }) => {
       filtro.stile = st; filtro.tatuatore = ta; premi('stile', st); premi('tatuatore', ta);
       disegna(true);
@@ -325,7 +325,7 @@
     $('[data-lb-dida]').textContent = `${dida(l)} · ${l.zona} — ${LB.i + 1} / ${LB.lista.length}${C.demo ? ' · Foto di esempio' : ''}`;
   }
   function apriLB(lista, i) {
-    LB.lista = lista; LB.i = i; lbDa = D.activeElement;
+    LB.lista = lista.slice(); LB.i = Math.min(Math.max(0, i), LB.lista.length - 1); lbDa = D.activeElement;
     lb.hidden = false; lb.classList.add('is-aperta'); D.body.style.overflow = 'hidden';
     mostraLB(); $('[data-lb-chiudi]').focus({ preventScroll: true });
   }
@@ -607,7 +607,7 @@
      ===================================================================== */
   if (FINE) {
     const SVG_M = `<svg class="macchinetta__in" viewBox="0 0 64 64" aria-hidden="true"><g class="macchinetta__vibra"><g transform="translate(4.1 58) rotate(38)">
-      <path d="M0 0 L0 -7" stroke="#17130F" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M0 0 L0 -7" stroke="#17130F" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M-1.6 -7 L1.6 -7 L4.2 -17 L-4.2 -17 Z" fill="#9A9185" stroke="#0B0A09" stroke-width=".8"/>
       <rect x="-5.2" y="-31" width="10.4" height="14" rx="1.6" fill="#2A2622" stroke="#EFE8DC" stroke-width="1"/>
       <path d="M-5 -28.5h10M-5 -25.5h10M-5 -22.5h10M-5 -19.5h10" stroke="#6E665C" stroke-width=".8"/>
@@ -621,22 +621,22 @@
     const scia = D.createElement('canvas'); scia.className = 'scia'; scia.setAttribute('aria-hidden', 'true');
     D.body.append(scia, m);
     H.classList.add('ha-macchinetta');
-    // punta dell'ago = (4.1, 58) su 64 → su 56 px: (3.6, 50.75)
-    const PX = 4.1 / 64 * 56, PY = 58 / 64 * 56;
+    // punta dell'ago = (4.1, 58) su 64 → il puntatore è largo LATO px (deve restare uguale a .macchinetta nel CSS)
+    const LATO = 36, PX = 4.1 / 64 * LATO, PY = 58 / 64 * LATO;
     const ctx = scia.getContext('2d');
     const dpr = Math.min(2, devicePixelRatio || 1);
     const misuraTela = () => { scia.width = innerWidth * dpr; scia.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     misuraTela(); addEventListener('resize', misuraTela);
     const punti = []; let gira = false, mx = -100, my = -100;
-    const VITA = 650;
+    const VITA = 300, MAX_PUNTI = 12; // scia corta: sparisce in 0,3 s
     function disegna() {
       const t = performance.now();
       while (punti.length && t - punti[0].t > VITA) punti.shift();
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       for (let i = 1; i < punti.length; i++) {
         const a = punti[i - 1], b = punti[i], v = 1 - (t - b.t) / VITA;
-        ctx.strokeStyle = `rgba(184, 48, 42, ${(v * 0.85).toFixed(3)})`;
-        ctx.lineWidth = 0.6 + v * 1.1; ctx.lineCap = 'round';
+        ctx.strokeStyle = `rgba(184, 48, 42, ${(v * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 0.4 + v * 0.6; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       if (punti.length) requestAnimationFrame(disegna); else { gira = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
@@ -653,7 +653,7 @@
       m.classList.toggle('is-sopra', !campo && !!(el && el.closest(CLIC)));
       if (RIDOTTO || campo) return;
       punti.push({ x: mx, y: my, t: performance.now() });
-      if (punti.length > 60) punti.shift();
+      while (punti.length > MAX_PUNTI) punti.shift();
       if (!gira) { gira = true; requestAnimationFrame(disegna); }
     }, { passive: true });
     D.addEventListener('pointerdown', () => m.classList.add('is-premuta'));

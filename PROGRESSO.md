@@ -49,3 +49,7 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 ## Tema chiaro (20/12/2026)
 - [x] Avorio + grigio caldo, niente grana, 2 sezioni scure (appuntamento e footer), hero e foto più luminose
 - [x] Controlli 390/1440 su tutte le sezioni, prenotazione, lightbox e pagine interne; console pulita
+
+## Puntatore e lightbox (20/12/2026)
+- [x] Puntatore al 64%, scia corta (0,3 s), vibrazione leggera; punta = punto del mouse (scarto < 0,2 px)
+- [x] Lightbox: 10 clic su foto diverse (tutti, filtro Dario, filtro Giapponese, schede Teo e Mara) + frecce avanti/indietro: tutto giusto

@@ -110,3 +110,11 @@ Rileggere insieme a PROGRESSO.md dopo ogni pausa.
   in pieno sotto il titolo, che sta su una sfumatura avorio.
 - Logo: aggiunto assets/logo-scuro.svg per l'header chiaro; quello chiaro resta sopra il video e nel footer.
 - Prenotazione, calendario, lightbox e puntatore adattati al chiaro (punta della macchinetta ora scura).
+
+## Puntatore e lightbox (20/12/2026)
+- Puntatore a macchinetta da 56 a 36 px (64%). La punta dell'ago resta il punto del clic: il calcolo usa
+  LATO = 36 in main.js, che deve restare uguale alla larghezza di .macchinetta nel CSS.
+  Scia sottile (0,4–1 px), al massimo 12 punti, sparisce in 0,3 s. Vibrazione sui pulsanti più leggera.
+- Bug lightbox: galleria e schede dei tatuatori usavano la stessa lista (LB.lista). Dopo aver aperto una
+  miniatura di un tatuatore, le foto della galleria cercavano il loro numero nella lista sbagliata e si
+  rivedeva sempre l'ultima foto. Ora la galleria ha la sua lista (listaMosaico) e apriLB ne fa una copia.
