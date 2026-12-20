@@ -61,3 +61,21 @@ Rileggere insieme a PROGRESSO.md dopo ogni pausa.
   neri profondi, tono caldo); ritratti in bianco e nero.
 - Ricerca: il sito Pexels blocca gli script (Cloudflare): ID trovati con la ricerca web,
   anteprime scaricate da images.pexels.com e guardate a fogli di confronto.
+
+## Costruzione (fasi 3-5)
+- Filo d'inchiostro: un unico SVG sopra la pagina che passa per le etichette delle sezioni e i
+  cerchi dei passi; tra due tappe lontane scende lungo il margine (a sinistra e a destra a turno),
+  così non attraversa mai testi e foto. Si rivela con clip-path: inset() (rettangolo: il browser
+  lo ritaglia senza ridisegnare) e una punta che segue lo scorrimento. Finisce sotto "Lo studio".
+- Immagini dietro un clip-path pieno (ritratti dei tatuatori): non uso loading="lazy" del
+  browser, perché un'immagine tutta ritagliata risulta "invisibile" e non viene mai scaricata.
+  Le carico io quando il contenitore si avvicina.
+- Pannelli tatuatori: fissi uno sopra l'altro (sticky) solo su schermi alti almeno 760px;
+  su schermi bassi scorrono normali, così niente viene tagliato.
+- Disponibilità demo: numero fisso per (tatuatore, giorno), uguale a ogni visita; più giorni pieni
+  di esempio in config.js. "Quasi pieno" = meno del 40% degli orari liberi.
+- Agendo: una sola attività per lo studio con un operatore per tatuatore (Agendo gestisce più
+  operatori), abbinati per nome; agendoSlug del tatuatore se ha un'attività sua. Solo lettura:
+  la richiesta parte sempre su WhatsApp e la conferma la dà il tatuatore.
+- Testi neutri ("Vedi i giorni liberi di Livia", "trovate insieme il giorno giusto") per non
+  dare per scontato il genere di nessuno.
