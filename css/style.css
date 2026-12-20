@@ -116,7 +116,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .testata.is-pieno { background: rgba(11, 10, 9, .94); box-shadow: 0 1px 0 var(--linea); }
 .testata.is-via { transform: translate3d(0, -100%, 0); }
-.testata__logo { display: block; width: 132px; color: var(--osso); }
+.testata__logo { display: block; width: 132px; padding: 12px 0; margin: -12px 0; color: var(--osso); }
 .testata__logo svg { width: 100%; height: auto; }
 .testata__nav { display: none; align-items: center; gap: 28px; }
 .testata__nav > a:not(.btn) { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--osso-2); transition: color .25s; }
@@ -185,7 +185,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__etichetta { padding: 0 var(--margine); margin-bottom: 10px; color: rgba(239, 232, 220, .85); }
 .hero__basso { padding: 0 var(--margine); margin-top: clamp(14px, 2.2vh, 28px); display: grid; gap: 12px; }
 .hero__frase { font: 400 clamp(30px, 8vw, 56px)/1.04 var(--f-titoli); }
-.hero__sotto { max-width: 38ch; color: var(--osso-2); font-size: clamp(16px, 1.25vw, 19px); }
+.hero__sotto { max-width: 38ch; color: var(--osso-2); font-size: clamp(16px, 1.25vw, 19px); text-wrap: pretty; }
 .hero__azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .hero__azioni .btn { flex: 1 1 200px; }
 .hero__scorri { display: none; }
@@ -672,6 +672,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mappa__finta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 20px; text-align: center;
   background-image: linear-gradient(rgba(239,232,220,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(239,232,220,.05) 1px, transparent 1px); background-size: 32px 32px; }
 .mappa__finta p { font-size: 14px; color: var(--osso-2); max-width: 34ch; }
+.mappa__finta a { display: inline-block; padding: 12px 8px; }
 .mappa__finta .spillo { width: 18px; height: 18px; border-radius: 50% 50% 50% 0; background: var(--rosso-vivo); transform: rotate(-45deg); margin-bottom: 4px; }
 .mappa__leaflet { position: absolute; inset: 0; }
 .mappa .leaflet-tile-pane { filter: grayscale(1) invert(.9) contrast(.9) brightness(.9); }

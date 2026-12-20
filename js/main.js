@@ -212,7 +212,7 @@
   if (scenaStili) {
     const fondi = $('[data-stili-fondi]'), lista = $('[data-stili-lista]');
     const tot = C.stili.length, due = (n) => String(n).padStart(2, '0');
-    fondi.innerHTML = C.stili.map((s) => `<img data-src="${s.foto}" data-sizes="100vw" width="${dim(s.foto).w}" height="${dim(s.foto).h}" alt="" decoding="async" style="object-position:${s.pos || '50% 50%'}">`).join('');
+
     lista.innerHTML = C.stili.map((s, i) => {
       const chi = s.tatuatori.map(tatuatore).filter(Boolean);
       return `<li class="stile" id="stile-${s.id}" data-i="${i}">
@@ -223,13 +223,21 @@
       </li>`;
     }).join('');
     $('[data-stili-tot]').textContent = due(tot);
-    const imgs = $$('img', fondi), voci = $$('.stile', lista);
-    const carica = (i) => { const im = imgs[i]; if (im && !im.src) { im.sizes = '100vw'; im.srcset = SRC(im.dataset.src); im.src = `assets/img/${im.dataset.src}-1280.webp`; } };
+    const imgs = new Array(tot), voci = $$('.stile', lista);
+    // le foto di sfondo nascono solo quando servono (quella attiva e le vicine)
+    const carica = (i) => {
+      const st = C.stili[i]; if (!st || imgs[i]) return;
+      const im = D.createElement('img'); const d = dim(st.foto);
+      Object.assign(im, { width: d.w, height: d.h, alt: '', decoding: 'async', sizes: '100vw', srcset: SRC(st.foto), src: `assets/img/${st.foto}-1280.webp` });
+      im.style.objectPosition = st.pos || '50% 50%';
+      if (i === attivo) im.classList.add('is-on');
+      fondi.appendChild(im); imgs[i] = im;
+    };
     let attivo = -1;
     const attiva = (i) => {
       if (i === attivo) return; attivo = i;
       [i - 1, i, i + 1, i + 2].forEach(carica);
-      imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+      imgs.forEach((im, k) => im && im.classList.toggle('is-on', k === i));
       voci.forEach((v, k) => v.classList.toggle('is-on', k === i));
       $('[data-stili-n]').textContent = due(i + 1);
       $('[data-stili-barra]').style.setProperty('--p', ((i + 1) / tot).toFixed(3));
@@ -303,7 +311,8 @@
   let lbDa = null;
   function mostraLB() {
     const l = LB.lista[LB.i]; if (!l) return;
-    const im = $('[data-lb-img]');
+    let im = $('[data-lb-img]');
+    if (!im) { im = D.createElement('img'); im.setAttribute('data-lb-img', ''); im.width = 1280; im.height = 1920; $('.lb__figura', lb).prepend(im); }
     im.srcset = SRC(l.foto); im.sizes = '100vw'; im.src = `assets/img/${l.foto}-1280.webp`; im.alt = l.alt;
     $('[data-lb-dida]').textContent = `${dida(l)} · ${l.zona} — ${LB.i + 1} / ${LB.lista.length}${C.demo ? ' · Foto di esempio' : ''}`;
   }

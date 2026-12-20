@@ -11,8 +11,8 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 - [x] 4. Prenotazione (5 passi, calendario 6 settimane, WhatsApp) + gestione appuntamento + Agendo spento
 - [x] 5. FAQ, studio con mappa al clic, footer, puntatore a macchinetta, filo d'inchiostro, magnetici (fatti dentro main.js con la fase 3)
 - [x] 6. per-tatuatori.html, privacy.html, crediti.html, 404, robots, og.jpg
-- [ ] 7. Controlli: screenshot 390/768/1440 di ogni sezione e revisione critica
-- [ ] 8. Prove Playwright (console, richieste esterne, calendario, WhatsApp, puntatore, reduced-motion, lightbox)
+- [x] 7. Controlli: screenshot 390/768/1440 di ogni sezione e revisione critica
+- [x] 8. Prove Playwright (console, richieste esterne, calendario, WhatsApp, puntatore, reduced-motion, lightbox)
 - [ ] 9. GitHub: repository demo-studio-tatuaggi, Pages su main, verifica online
 
 ## File di lavoro (fuori dal sito, da cancellare alla fine)
@@ -26,3 +26,14 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
   appuntamento. js/agendo.js: si carica solo se agendo.attivo = true.
 - Provato: nessun errore in console, nessuna richiesta esterna, niente scorrimento laterale a 390,
   giorni pieni disabilitati, messaggio WhatsApp completo e codificato.
+
+## Esito prove (20/12/2026)
+- 4 pagine × telefono e computer: 0 errori in console, 0 richieste esterne, 0 cookie, niente scorrimento laterale.
+- Puntatore: assente in emulazione touch, presente col mouse.
+- Movimento ridotto: tutti i testi e le foto visibili, niente video, niente punta del filo.
+- Lightbox: frecce, Esc, scorrimento sbloccato alla chiusura.
+- Calendario: giorni pieni e chiusi disabilitati; messaggi WhatsApp completi e codificati
+  (tatuatore, giorno, ora, progetto); "Il primo disponibile" va al numero dello studio.
+- Hero: NEROFUMO su una riga da 320 a 2560 px; la hero è alta quanto lo schermo e i pulsanti si vedono.
+- Lo script controllo.mjs della skill segnala come "rotte" le foto che si caricano solo arrivandoci
+  (ritratti e studio) e i font su file://: falsi allarmi, sul server è tutto a posto.
