@@ -13,7 +13,7 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 - [x] 6. per-tatuatori.html, privacy.html, crediti.html, 404, robots, og.jpg
 - [x] 7. Controlli: screenshot 390/768/1440 di ogni sezione e revisione critica
 - [x] 8. Prove Playwright (console, richieste esterne, calendario, WhatsApp, puntatore, reduced-motion, lightbox)
-- [ ] 9. GitHub: repository demo-studio-tatuaggi, Pages su main, verifica online
+- [x] 9. GitHub: repository demo-studio-tatuaggi, Pages su main, verifica online
 
 ## File di lavoro (fuori dal sito, da cancellare alla fine)
 - File di lavoro temporanei (originali Pexels, prove): cartella temporanea della sessione, non nel progetto
@@ -37,3 +37,6 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 - Hero: NEROFUMO su una riga da 320 a 2560 px; la hero è alta quanto lo schermo e i pulsanti si vedono.
 - Lo script controllo.mjs della skill segnala come "rotte" le foto che si caricano solo arrivandoci
   (ritratti e studio) e i font su file://: falsi allarmi, sul server è tutto a posto.
+
+## Online
+- https://carestiadavide2004-cmd.github.io/demo-studio-tatuaggi/ (Pages su main, verificato il 20/12/2026: prove ripetute online, tutte passate)
