@@ -3,7 +3,7 @@
 Foto e video da **Pexels** (licenza Pexels: uso gratuito anche commerciale, attribuzione non obbligatoria).
 Scaricati e ospitati nel sito. Foto in WebP 640/1280/1920 con un trattamento unico (neri profondi,
 meno saturazione, tono caldo; ritratti in bianco e nero). Script: `_strumenti/foto.py`, `_strumenti/video.sh`.
-Le stesse informazioni sono nella pagina `crediti.html` (generata da `js/main.js` partendo da config.js).
+Le stesse informazioni sono nella pagina `crediti.html` (generata da credits.md con uno script: se cambi una foto, aggiorna entrambi).
 
 ## Video
 | File | Pexels | Autore |

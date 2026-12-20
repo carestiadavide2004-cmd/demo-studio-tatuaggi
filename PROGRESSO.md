@@ -10,7 +10,7 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 - [x] 3. index.html + CSS: hero, manifesto, stili, lavori, tatuatori, processo
 - [x] 4. Prenotazione (5 passi, calendario 6 settimane, WhatsApp) + gestione appuntamento + Agendo spento
 - [x] 5. FAQ, studio con mappa al clic, footer, puntatore a macchinetta, filo d'inchiostro, magnetici (fatti dentro main.js con la fase 3)
-- [ ] 6. per-tatuatori.html, privacy.html, crediti.html, 404, robots, og.jpg
+- [x] 6. per-tatuatori.html, privacy.html, crediti.html, 404, robots, og.jpg
 - [ ] 7. Controlli: screenshot 390/768/1440 di ogni sezione e revisione critica
 - [ ] 8. Prove Playwright (console, richieste esterne, calendario, WhatsApp, puntatore, reduced-motion, lightbox)
 - [ ] 9. GitHub: repository demo-studio-tatuaggi, Pages su main, verifica online

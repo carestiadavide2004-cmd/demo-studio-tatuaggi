@@ -84,6 +84,9 @@
     if (v) el.textContent = v;
   });
   $$('[data-citta]').forEach((el) => (el.textContent = S.citta));
+  // dati presi da config.js con un percorso, es. data-l="legale.piva" (pagine privacy e crediti)
+  $$('[data-l]').forEach((el) => { const v = el.dataset.l.split('.').reduce((o, k) => (o == null ? o : o[k]), C); if (v != null && v !== '') el.textContent = v; });
+  $$('[data-l-mail]').forEach((el) => { const v = el.dataset.lMail.split('.').reduce((o, k) => (o == null ? o : o[k]), C); if (v) { el.href = 'mailto:' + v; el.textContent = v; } });
   if (!C.demo) $$('[data-demo]').forEach((el) => el.remove());
 
   /* ---------- Logo (SVG in linea, così prende il colore del testo) ---------- */
@@ -472,7 +475,7 @@
      RIVELAZIONI (IntersectionObserver; con movimento ridotto tutto visibile)
      ===================================================================== */
   osservaImg();
-  const daRivelare = $$('.frase, .pezzo, .pannello, .passo');
+  const daRivelare = $$('.frase, .pezzo, .pannello, .passo, .pt-riv');
   if (RIDOTTO || !('IntersectionObserver' in window)) daRivelare.forEach((el) => el.classList.add('is-on'));
   else {
     const ioRiv = new IntersectionObserver((es) => es.forEach((e) => {
@@ -661,5 +664,9 @@
   }
 
   /* ---------- Avvio ---------- */
-  if (!hero) fontPronti().then(() => $$('[data-gigante]').forEach((g) => { preparaGigante(g, false); adatta(g); g.classList.add('is-entrato'); }));
+  if (!hero) {
+    const gg = $$('[data-gigante]');
+    gg.forEach((g) => preparaGigante(g, !RIDOTTO));
+    fontPronti().then(() => gg.forEach((g) => { adatta(g); requestAnimationFrame(() => g.classList.add('is-entrato')); }));
+  }
 })();
