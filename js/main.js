@@ -239,13 +239,28 @@
         ${foto(s.foto, { sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw', alt: '', pos: s.pos })}
         <span class="tessera__n" aria-hidden="true">${due(i + 1)}</span>
         <span class="tessera__vai" aria-hidden="true">Vedi i lavori →</span>
-        <span class="tessera__per" aria-hidden="true">${esc(s.perChi[0])}</span>
-        <span class="tessera__corpo" aria-hidden="true"><span class="tessera__nome">${esc(s.nome)}</span><span class="tessera__chi">${esc(mano)}</span></span>
+        <span class="tessera__nome tessera__grande" aria-hidden="true">${esc(s.nome)}</span>
+        <span class="tessera__corpo" aria-hidden="true"><span class="tessera__nome">${esc(s.nome)}</span><span class="tessera__piu"><span class="tessera__per">${esc(s.perChi[0])}</span><span class="tessera__chi">${esc(mano)}</span></span></span>
       </button></li>`;
     }).join('') + `<li><a class="tessera tessera--invito onda" href="#prenota" style="--o:${C.stili.length * 45}ms">
         <span class="tessera__n" aria-hidden="true">?</span>
         <span class="tessera__corpo"><span class="tessera__nome">Non sai quale?</span><span class="tessera__chi">Ne parliamo in consulenza, gratis →</span></span></a></li>`;
     griStili.addEventListener('click', (e) => { const b = e.target.closest('[data-stile]'); if (b) filtraLavori({ stile: b.dataset.stile }); });
+    // quanto spingere giù il blocco a riposo: altezza di frase + "Lo fa" (+ lo spazio tra le righe).
+    // Se a mouse sopra non ci starebbe sotto "Vedi i lavori", il riquadro diventa "stretto" (nome più piccolo, frase su una riga).
+    const misuraTessere = () => $$('.tessera[data-stile]', griStili).forEach((t) => {
+      const corpo = $('.tessera__corpo', t), piu = $('.tessera__piu', t);
+      t.classList.remove('stretta', 'strettissima');
+      if (!piu.offsetHeight) { t.style.removeProperty('--giu'); return; }
+      const posto = t.clientHeight - 56; // 16 px di margine sotto + 40 px in alto per numero e "Vedi i lavori"
+      if (corpo.offsetHeight > posto) t.classList.add('stretta');
+      if (corpo.offsetHeight > posto) t.classList.add('strettissima');
+      t.style.setProperty('--giu', `${piu.offsetHeight + 6}px`);
+    });
+    misuraTessere(); D.fonts?.ready.then(misuraTessere);
+    let largTessere = innerWidth;
+    let altTessere = innerHeight; const conMouse = matchMedia('(hover: hover)').matches;
+    addEventListener('resize', () => { if (innerWidth !== largTessere || (conMouse && innerHeight !== altTessere)) { largTessere = innerWidth; altTessere = innerHeight; misuraTessere(); } });
     onda(griStili);
   }
 

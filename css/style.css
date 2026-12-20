@@ -123,7 +123,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: 0 var(--margine);
   transition: background-color .4s var(--ease), transform .45s var(--ease);
 }
-.testata.is-pieno { background: rgba(250, 246, 239, .97); box-shadow: 0 1px 0 var(--linea); }
+.testata.is-pieno { background: var(--avorio); box-shadow: 0 1px 0 var(--linea); }
 /* sopra la foto della hero, finché non si scorre: testi chiari */
 body:has(.hero, .pt-hero) .testata:not(.is-pieno):not(:has([aria-expanded="true"])) {
   --osso: #EFE8DC; --osso-2: #E2DACE; --osso-3: #B8AFA3; --rosso-chiaro: #E0685A;
@@ -289,25 +289,40 @@ body:has(.hero, .pt-hero) .testata:not(.is-pieno):not(:has([aria-expanded="true"
 }
 .tessera img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .92; transform: scale(1.02); transition: transform 1.2s var(--ease), opacity .6s var(--ease); }
 .tessera::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11,10,9,.82) 0%, rgba(11,10,9,.28) 48%, rgba(11,10,9,0) 75%); }
-.tessera::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(11,10,9,.62); opacity: 0; transition: opacity .5s var(--ease); }
-.tessera__n { position: absolute; top: 11px; left: 13px; font: 500 11px/1 var(--f-mono); letter-spacing: .16em; color: var(--osso-2); }
+/* velatura scura dal basso: compare al passaggio del mouse */
+.tessera::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11,10,9,.94) 0%, rgba(11,10,9,.78) 45%, rgba(11,10,9,.38) 100%); opacity: 0; transition: opacity .45s var(--ease); }
+/* numero: piccola etichetta scura, si legge su qualsiasi foto */
+.tessera__n { position: absolute; top: 9px; left: 11px; padding: 4px 6px 3px; background: rgba(11,10,9,.6); border-radius: 2px; font: 500 10.5px/1 var(--f-mono); letter-spacing: .14em; color: var(--osso); }
 .tessera__corpo { position: absolute; left: 13px; right: 13px; bottom: 11px; display: grid; gap: 6px; }
-.tessera__nome { font: 400 clamp(19px, 2.1vw, 32px)/1 var(--f-titoli); text-wrap: balance; }
+.tessera__nome { font: 400 clamp(19px, 2.1vw, 32px)/1 var(--f-titoli); text-wrap: balance; text-shadow: 0 1px 14px rgba(11,10,9,.35); }
 .tessera__chi { font: 500 10px/1.35 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--osso-2); }
-.tessera__per, .tessera__vai { display: none; }
+/* telefono e tablet senza mouse: solo numero e nome */
+.tessera__piu, .tessera__vai, .tessera__grande { display: none; }
 .tessera:focus-visible { outline-offset: -3px; }
 .tessera--invito { background: var(--rosso); }
 .tessera--invito::after { background: radial-gradient(circle at 80% 20%, rgba(239,232,220,.12), transparent 60%); }
+.tessera--invito .tessera__n { background: rgba(11,10,9,.25); }
 .tessera--invito .tessera__chi { color: #F6E3DE; }
-@media (min-width: 640px) { .tessera__n, .tessera__corpo { left: 18px; right: 18px; } .tessera__n { top: 16px; } .tessera__corpo { bottom: 16px; } .tessera__chi { font-size: 11px; } }
+@media (min-width: 640px) { .tessera__corpo { left: 18px; right: 18px; bottom: 16px; } .tessera__n { top: 14px; left: 16px; } .tessera__chi { font-size: 11px; } }
+/* con il mouse: il nome sale (transform) e sotto compaiono la frase e chi lo fa.
+   --giu = altezza di frase + "Lo fa", misurata da JS: a riposo il blocco è spinto giù di tanto. */
 @media (hover: hover) and (min-width: 700px) {
-  .tessera__per { display: block; position: absolute; top: 40px; left: 18px; right: 18px; font-size: 15px; line-height: 1.4; color: var(--osso); max-width: 30ch; }
-  .tessera__vai { display: block; position: absolute; top: 15px; right: 18px; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--rosso-chiaro); }
-  .tessera__per, .tessera__vai, .tessera:not(.tessera--invito) .tessera__chi { opacity: 0; transform: translate3d(0, 8px, 0); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+  .tessera__piu { display: grid; gap: 6px; opacity: 0; transition: opacity .35s var(--ease); }
+  .tessera__per { font-size: 14px; line-height: 1.38; color: var(--osso); max-width: 34ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .tessera:not(.tessera--invito) .tessera__corpo { transform: translate3d(0, var(--giu, 0px), 0); transition: transform .55s var(--ease); }
+  /* riquadro stretto: a riposo il nome grande come gli altri; col mouse sfuma e lascia il posto a quello piccolo */
+  .tessera.stretta .tessera__corpo .tessera__nome { font-size: clamp(18px, 1.5vw, 22px); opacity: 0; transition: opacity .3s var(--ease); }
+  .tessera.stretta .tessera__grande { display: block; position: absolute; left: 18px; right: 18px; bottom: 16px; transition: opacity .3s var(--ease), transform .5s var(--ease); }
+  .tessera.stretta:hover .tessera__grande, .tessera.stretta:focus-visible .tessera__grande { opacity: 0; transform: translate3d(0, -14px, 0); }
+  .tessera.stretta:hover .tessera__corpo .tessera__nome, .tessera.stretta:focus-visible .tessera__corpo .tessera__nome { opacity: 1; transition-delay: .08s; }
+  .tessera.stretta .tessera__per { font-size: 13.5px; }
+  .tessera.strettissima .tessera__per { -webkit-line-clamp: 1; }
+  .tessera__vai { display: block; position: absolute; top: 14px; right: 16px; padding: 4px 0 3px; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #F08A7C; opacity: 0; transform: translate3d(0, -4px, 0); transition: opacity .35s var(--ease), transform .45s var(--ease); }
   .tessera:hover img, .tessera:focus-visible img { transform: scale(1.07); opacity: 1; }
   .tessera:hover::before, .tessera:focus-visible::before { opacity: 1; }
-  .tessera:hover .tessera__per, .tessera:hover .tessera__vai, .tessera:hover .tessera__chi,
-  .tessera:focus-visible .tessera__per, .tessera:focus-visible .tessera__vai, .tessera:focus-visible .tessera__chi { opacity: 1; transform: none; }
+  .tessera:hover .tessera__corpo, .tessera:focus-visible .tessera__corpo { transform: none; }
+  .tessera:hover .tessera__piu, .tessera:focus-visible .tessera__piu { opacity: 1; transition-delay: .12s; }
+  .tessera:hover .tessera__vai, .tessera:focus-visible .tessera__vai { opacity: 1; transform: none; }
   .tessera--invito:hover { background: var(--rosso-vivo); }
 }
 

@@ -53,3 +53,7 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 ## Puntatore e lightbox (20/12/2026)
 - [x] Puntatore al 64%, scia corta (0,3 s), vibrazione leggera; punta = punto del mouse (scarto < 0,2 px)
 - [x] Lightbox: 10 clic su foto diverse (tutti, filtro Dario, filtro Giapponese, schede Teo e Mara) + frecce avanti/indietro: tutto giusto
+
+## Riquadri stili e barra (20/12/2026)
+- [x] Mouse sopra gli 11 riquadri a 1440, 1280 e 1024: nessuna sovrapposizione, tutto dentro il riquadro
+- [x] Barra del menu con fondo pieno; griglia a 390 con solo numero e nome

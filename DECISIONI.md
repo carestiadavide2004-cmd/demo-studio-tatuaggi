@@ -118,3 +118,14 @@ Rileggere insieme a PROGRESSO.md dopo ogni pausa.
 - Bug lightbox: galleria e schede dei tatuatori usavano la stessa lista (LB.lista). Dopo aver aperto una
   miniatura di un tatuatore, le foto della galleria cercavano il loro numero nella lista sbagliata e si
   rivedeva sempre l'ultima foto. Ora la galleria ha la sua lista (listaMosaico) e apriLB ne fa una copia.
+
+## Riquadri degli stili e barra del menu (20/12/2026)
+- Con il mouse: il blocco nome + frase + "Lo fa" sta in basso; a riposo è spinto giù (transform) di
+  quanto sono alte frase e "Lo fa" (--giu, misurato da JS), così si vede solo il nome. Al passaggio sale
+  e frase e "Lo fa" compaiono SOTTO il nome. Velatura scura dal basso solo al passaggio.
+- Riquadri bassi (es. Dotwork e geometrico a 1440×900): classe "stretta" = a riposo resta il nome grande
+  come negli altri, col mouse sfuma e compare una versione più piccola che lascia spazio alla frase.
+  Se ancora non basta ("strettissima") la frase va su una riga.
+- Numeri 01–11 su una piccola etichetta scura: si leggono su qualsiasi foto.
+- Telefono e tablet senza mouse: solo numero e nome.
+- Barra del menu scorsa: fondo avorio pieno (prima era al 97% e i titoli grandi trasparivano).
