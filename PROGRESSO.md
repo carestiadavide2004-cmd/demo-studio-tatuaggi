@@ -16,7 +16,7 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 - [ ] 9. GitHub: repository demo-studio-tatuaggi, Pages su main, verifica online
 
 ## File di lavoro (fuori dal sito, da cancellare alla fine)
-- Scratchpad della sessione: /private/tmp/claude-501/s/173314804115/scratchpad
+- File di lavoro temporanei (originali Pexels, prove): cartella temporanea della sessione, non nel progetto
   (orig/ foto originali, vsrc/ video sorgente, thumbs/ anteprime)
 
 ## Note fase 3-5 (20/12/2026)
