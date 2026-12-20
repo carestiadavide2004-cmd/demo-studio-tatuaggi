@@ -5,7 +5,7 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 
 ## Fasi
 - [x] 0. Studio dei lavori (Zeta, Villa Anna, Velia, Studio Riflesso) → DECISIONI.md
-- [ ] 1. Base: cartelle, font locali, foto e video Pexels elaborati, credits.md
+- [x] 1. Base: cartelle, font locali, foto e video Pexels elaborati, credits.md
 - [ ] 2. config.js completo + logo SVG + monogramma + favicon
 - [ ] 3. index.html + CSS: hero, manifesto, stili, lavori, tatuatori, processo
 - [ ] 4. Prenotazione (5 passi, calendario 6 settimane, WhatsApp) + gestione appuntamento + Agendo spento
