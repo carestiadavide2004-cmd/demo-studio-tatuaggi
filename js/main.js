@@ -91,7 +91,8 @@
 
   /* ---------- Logo (SVG in linea, così prende il colore del testo) ---------- */
   const LOGO = '<img src="assets/logo-chiaro.svg" width="6574" height="1640" alt="Nerofumo">';
-  $$('[data-logo]').forEach((el) => (el.innerHTML = LOGO));
+  const LOGO_TESTATA = '<img class="logo-scuro" src="assets/logo-scuro.svg" width="6574" height="1640" alt="Nerofumo"><img class="logo-chiaro" src="assets/logo-chiaro.svg" width="6574" height="1640" alt="">';
+  $$('[data-logo]').forEach((el) => (el.innerHTML = LOGO_TESTATA));
 
   /* ---------- Header, menu e barra del telefono ---------- */
   const testata = $('[data-testata]');
@@ -606,7 +607,7 @@
      ===================================================================== */
   if (FINE) {
     const SVG_M = `<svg class="macchinetta__in" viewBox="0 0 64 64" aria-hidden="true"><g class="macchinetta__vibra"><g transform="translate(4.1 58) rotate(38)">
-      <path d="M0 0 L0 -7" stroke="#EFE8DC" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M0 0 L0 -7" stroke="#17130F" stroke-width="1.3" stroke-linecap="round"/>
       <path d="M-1.6 -7 L1.6 -7 L4.2 -17 L-4.2 -17 Z" fill="#9A9185" stroke="#0B0A09" stroke-width=".8"/>
       <rect x="-5.2" y="-31" width="10.4" height="14" rx="1.6" fill="#2A2622" stroke="#EFE8DC" stroke-width="1"/>
       <path d="M-5 -28.5h10M-5 -25.5h10M-5 -22.5h10M-5 -19.5h10" stroke="#6E665C" stroke-width=".8"/>

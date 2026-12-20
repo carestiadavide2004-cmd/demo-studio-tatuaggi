@@ -97,3 +97,16 @@ Rileggere insieme a PROGRESSO.md dopo ogni pausa.
 - "Come funziona": 4 colonne con polaroid; su telefono righe compatte. I cerchi dei passi non sono
   più tappe del filo (in fila orizzontale lo facevano passare sopra titolo e foto).
 - Spazio tra le sezioni ridotto (--sez 72–128px invece di 96–200px).
+
+## Tema chiaro (20/12/2026, richiesta: "più chiaro e pulito")
+- Sfondo avorio #FAF6EF in tinta unita, sezioni alterne in grigio caldo #F1ECE4, riquadri e campi #FFFDF9,
+  testo nero inchiostro #17130F, accento rosso invariato (#8F1D1D; #A3261F per le scritte piccole sul chiaro).
+- Tolte grana e quadretti: nessuna texture. I token hanno gli stessi nomi di prima (--nero = sfondo,
+  --osso = testo), così tutte le regole si sono adattate da sole.
+- Sezioni scure solo due: "Hai già un appuntamento?" (con il biglietto chiaro sopra) e il footer.
+  Le stesse tinte scure valgono per i testi sopra le foto (hero, riquadri degli stili, didascalie) e per la
+  barra in basso del telefono, che resta scura per far vedere bene Chiama/WhatsApp/Prenota.
+- Hero: velo molto più leggero. Manifesto: foto con velo avorio e frasi in nero. Studio: la foto si vede
+  in pieno sotto il titolo, che sta su una sfumatura avorio.
+- Logo: aggiunto assets/logo-scuro.svg per l'header chiaro; quello chiaro resta sopra il video e nel footer.
+- Prenotazione, calendario, lightbox e puntatore adattati al chiaro (punta della macchinetta ora scura).
