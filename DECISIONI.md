@@ -1,0 +1,63 @@
+# DECISIONI — Nerofumo Tattoo Atelier (demo)
+
+Rileggere insieme a PROGRESSO.md dopo ogni pausa.
+
+## Fase 0 · Cosa riprendo dai tuoi lavori
+
+### Zeta Catering (SITI REALI/zanzibar catering)
+- Hero a 100svh con il nome su UNA riga da bordo a bordo: misura con un canvas i bordi veri
+  dell'inchiostro della prima e dell'ultima lettera (actualBoundingBoxLeft/Right), due passate
+  di calcolo, crenatura ricalcolata tra coppie di lettere, margini uguali a destra e sinistra.
+  Ripreso: stessa tecnica (funzione `adatta`), ricalcolata solo quando cambia la larghezza.
+- Lettere chiuse in `.ch` con clip-path per l'entrata; titolo nascosto finché il font non è pronto
+  (con un tempo massimo), poi visibile. Parallasse con il titolo che sale più lento del video.
+- Video: loop con dissolvenza invisibile (xfade), H.264 CFR, senza audio, faststart, poster WebP,
+  versione orizzontale e verticale 1080x1920. Lo strumento `_strumenti/video.mjs` è il modello.
+- Il video gira solo quando la hero è visibile e la pagina non è nascosta.
+
+### Villa Anna – La Teleferica (SITI REALI/bozza teleferica)
+- Titolo maiuscolo spaziato al centro, velo scuro sopra la foto, entrata morbida a scaglioni
+  (titolo → sottotitolo → pulsanti). Su computer titolo e pulsanti in basso per non coprire i soggetti.
+  Ripreso: il velo graduato e l'entrata a scaglioni. Il soggetto del video (l'ago) resta sopra il testo.
+
+### Velia Beauty Center (demo-centro-estetico)
+- config.js unico con commenti in italiano, righe `// SEGNAPOSTO`, `demo: true`, dati legali
+  separati (ragione sociale, P.IVA, sede, email privacy, data informativa).
+- Agendo preparato ma spento: `agendo: { attivo: false, slug: "" }`, Firebase locale in js/vendor/firebase
+  caricato SOLO quando serve, timeout 12 s e ripiego automatico su WhatsApp.
+- Agendo gestisce più operatori (staff con staffIds per servizio, busySlots per staffId):
+  quindi UNA sola attività Agendo per lo studio e un operatore per tatuatore.
+  In config ogni tatuatore ha `agendoSlug: ""` richiesto dal brief: lo uso come "nome operatore
+  in Agendo" (abbinamento per nome se vuoto) e, se è uno slug diverso da quello dello studio,
+  come attività separata per quel tatuatore. Spiegato nei commenti di config.js.
+- per-centri-estetici.html: apertura con esempio di messaggio WhatsApp, "Come funziona" in 4 passi,
+  "Due modi di prenotare" (WhatsApp / Agendo), "Facili da cambiare", "Niente cookie", domande, invito
+  a provare. Ripresa la stessa struttura per per-tatuatori.html, nello stile scenico di Nerofumo.
+- Mappa Leaflet + OpenStreetMap locale, caricata solo al clic.
+
+### Studio Riflesso (sito parrucchiere studio riflesso)
+- Stati di Agendo: off / idle / loading / ready / failed. `watchBusy` legge `slots` e `busySlots`
+  in tempo reale e li trasforma in blocchi da 5 minuti per operatore; `appointmentSlots` calcola
+  gli orari liberi per servizio e operatore. Se Agendo non risponde entro 12 s o l'invio fallisce:
+  avviso "Prenotazione online non disponibile" e si finisce su WhatsApp tenendo le scelte fatte.
+  Ripreso: stessa macchina a stati; in demo (attivo: false) la disponibilità è dimostrativa.
+
+## Direzione artistica
+- "Galleria d'arte di notte + foglio di flash": nero inchiostro, bianco osso, grana di carta.
+- Accento: ROSSO SANGUE SCURO (#8F1D1D, versione leggibile su nero #C23A2E solo per piccoli
+  dettagli). Perché: è il secondo inchiostro dei flash tradizionali dopo il nero, ed è il colore
+  del sigillo (hanko) con cui gli artisti giapponesi firmano i disegni. L'ocra avrebbe spinto
+  verso "vintage/barbiere"; il rosso è più teso e più "galleria".
+- Font (OFL, woff2 locali): Gloock per titoli (serif display ad alto contrasto, grazie taglienti
+  come una lama: perfetto per il nome da bordo a bordo e per i nomi degli stili in outline),
+  Instrument Sans per i testi, DM Mono per etichette e didascalie come i cartellini dei flash.
+  Scartati: Bodoni Moda (già in Zeta), Cormorant (Villa Anna), Playfair (troppo comune).
+- Firma visiva: il "filo d'inchiostro" che scende lungo la pagina e si disegna con clip-path;
+  il sigillo rosso con la N come timbro sui flash; numerazione "N. 03 / 11" stile cartellino.
+
+## Foto e video
+- Video hero: Pexels 4125984 (cottonbro studio), guanti neri e ago su pelle, molto scuro.
+- Foto: Pexels, scelte scure e coerenti; trattamento unico (leggera desaturazione, contrasto,
+  neri profondi, tono caldo); ritratti in bianco e nero.
+- Ricerca: il sito Pexels blocca gli script (Cloudflare): ID trovati con la ricerca web,
+  anteprime scaricate da images.pexels.com e guardate a fogli di confronto.
