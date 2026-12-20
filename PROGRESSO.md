@@ -44,4 +44,4 @@ GitHub Pages si attiva SOLO alla fine (fase 9). Un commit per fase.
 ## Versione corta (20/12/2026)
 - [x] Manifesto in 2 schermate, stili in griglia, lavori a mosaico, tatuatori in 4 schede, processo compatto
 - [x] Controlli 390/768/1440: stili e tatuatori stanno in una schermata; lightbox dalle schede; console pulita
-- Pagina a 1440: da circa 25 000 px a 11 800 px di altezza.
+- Altezza della pagina (misurata): computer 1440 da 34 830 a 11 780 px; telefono 390 da 33 365 a 13 500 px.
