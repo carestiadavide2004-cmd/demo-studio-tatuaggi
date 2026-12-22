@@ -619,8 +619,9 @@
 
   /* =====================================================================
      PUNTATORE A MACCHINETTA (solo mouse; su telefono e tablet niente)
+     Si accende e si spegne da config.js: puntatoreMacchinetta. Spento = qui non parte nulla.
      ===================================================================== */
-  if (FINE) {
+  if (FINE && C.puntatoreMacchinetta === true) {
     const SVG_M = `<svg class="macchinetta__in" viewBox="0 0 64 64" aria-hidden="true"><g class="macchinetta__vibra"><g transform="translate(4.1 58) rotate(38)">
       <path d="M0 0 L0 -7" stroke="#17130F" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M-1.6 -7 L1.6 -7 L4.2 -17 L-4.2 -17 Z" fill="#9A9185" stroke="#0B0A09" stroke-width=".8"/>
@@ -635,6 +636,12 @@
     const m = D.createElement('div'); m.className = 'macchinetta is-nascosta'; m.innerHTML = SVG_M; m.setAttribute('aria-hidden', 'true');
     const scia = D.createElement('canvas'); scia.className = 'scia'; scia.setAttribute('aria-hidden', 'true');
     D.body.append(scia, m);
+    // le regole che nascondono il cursore stanno qui e non nel CSS: così da spento non esistono proprio
+    const stile = D.createElement('style');
+    stile.textContent = `.ha-macchinetta, .ha-macchinetta a, .ha-macchinetta button, .ha-macchinetta label, .ha-macchinetta summary, .ha-macchinetta [role="button"] { cursor: none; }
+      .ha-macchinetta input, .ha-macchinetta select, .ha-macchinetta textarea { cursor: auto; }
+      .ha-macchinetta input[type="radio"], .ha-macchinetta input[type="checkbox"] { cursor: none; }`;
+    D.head.append(stile);
     H.classList.add('ha-macchinetta');
     // punta dell'ago = (4.1, 58) su 64 → il puntatore è largo LATO px (deve restare uguale a .macchinetta nel CSS)
     const LATO = 36, PX = 4.1 / 64 * LATO, PY = 58 / 64 * LATO;

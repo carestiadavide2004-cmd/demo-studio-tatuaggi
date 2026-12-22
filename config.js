@@ -10,6 +10,8 @@ window.CONFIG = {
 
   demo: true, // true = scritte "Progetto dimostrativo", "Foto di esempio", "Disponibilità dimostrativa". Cliente vero: false
 
+  puntatoreMacchinetta: false, // true = sul computer il cursore diventa una macchinetta con la scia. false = cursore normale (spento: a volte andava a scatti)
+
   /* ---------- LO STUDIO ---------- */
   studio: {
     nome: "Nerofumo",

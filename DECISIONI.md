@@ -129,3 +129,8 @@ Rileggere insieme a PROGRESSO.md dopo ogni pausa.
 - Numeri 01–11 su una piccola etichetta scura: si leggono su qualsiasi foto.
 - Telefono e tablet senza mouse: solo numero e nome.
 - Barra del menu scorsa: fondo avorio pieno (prima era al 97% e i titoli grandi trasparivano).
+
+## Puntatore a macchinetta spento (22/12/2026)
+- A volte andava a scatti: spento con puntatoreMacchinetta: false in config.js. Il codice resta in main.js
+  e nel CSS; per riaccenderlo basta mettere true (prima va sistemata la fluidità).
+- Da spento non si crea niente (SVG, canvas, listener). Le regole "cursor: none" le aggiunge main.js solo da acceso.
